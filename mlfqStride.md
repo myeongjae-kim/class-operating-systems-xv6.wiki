@@ -1,2 +1,3 @@
-#MLFQ and Stride scheduling
+# MLFQ and Stride Scheduling
+
 [Design Document](mlfqDesignDocument)
