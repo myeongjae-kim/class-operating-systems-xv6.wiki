@@ -1,3 +1,3 @@
 # MLFQ and Stride Scheduling
 
-[Design Document](mlfqDesignDocument)
+[1. Design Document](mlfqDesignDocument)
