@@ -7,9 +7,9 @@
 
 - Round Robin
   - Time quantum
-    - 1st queue:     1t
-    - 2nd queue:    2t
-    - 3rd queue:    4t
+      - 1st queue:     1t
+      - 2nd queue:    2t
+      - 3rd queue:    4t
   - Priority boost
 
 #### 1-1-2.Design
