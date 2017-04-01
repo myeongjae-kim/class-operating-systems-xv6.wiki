@@ -66,7 +66,7 @@ If a certain time passes, do priority boost. Every process of all queues moves t
 
 A large number is needed to indicate the whole cpu resource. It could be an arbitrary number.
 
-#### Proc sturcture
+#### Proc sturcture //TODO
 
 a variable to store a ticket amount.
 
