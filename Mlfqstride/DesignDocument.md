@@ -14,13 +14,13 @@
 
 ### 1-1-2.Design
 
-#### 	Global Variable
+#### 	1-1-2-1.Global Variable
 
 The 'ticks' is the name of global variable showing how many clocks have passed. We can use this variable to check a cpu time that a process uses. Subtract the 'ticks' of the start of process job from the 'ticks' of the end of it. Then we can get the cpu time that the process uses.
 
 The type of the 'ticks' is 'uint'. There is a probability of overflowing. If the 'ticks' of the end is smaller than 'ticks' of the start, invert the order of operands.
 
-#### 	Proc structure
+#### 	1-1-2-2.Proc structure
 
 There should be a variable in a proc structure which stores the cpu time that a process uses.
 
@@ -28,7 +28,7 @@ Another variable is needed which holds a time quantum of the queue it is belong 
 
 The other variable is needed to sum up cpu times a process uses. This variable is used to prevent gaming.
 
-#### 	Queues
+#### 	1-1-2-3.Queues
 
 We need three queues.
 
@@ -36,7 +36,7 @@ xv6 has only one queue(whose name is ptable) for process scheduling. Make three 
 
 Each level of queue adopts Round Robin policy.
 
-#### 	Algorithm
+#### 	1-1-2-4.Algorithm
 
 When a process is executed, it is belong to the queue of highest priority. If a process job is done within the time quantum of highest queue, it goes to the end of the same queue. If a process job is not done within the time quantum, it goes to the end of a queue of next priority and yields. 
 
@@ -50,11 +50,11 @@ If a certain time passes, do priority boost. Every process of all queues moves t
 
 ### 1-2-1.Requirements
 
-#### System Call
+#### 1-2-1-1.System Call
 
 - Make the system call (i.e. cpu_share) that requests the portion of CPU andguarantees the calling process to be allocated that CPU time.
 
-#### CPU Share
+#### 1-2-1-2.CPU Share
 
 - Total stride processes are able to get at most 80% of CPU time.
 - Exceptionhandling is needed for exceeding request.
@@ -62,11 +62,11 @@ If a certain time passes, do priority boost. Every process of all queues moves t
 
 ### 1-2-2.Design
 
-#### Global Variable
+#### 1-2-2-1.Global Variable
 
 A large number is needed to indicate the whole cpu resource. It could be an arbitrary number.
 
-#### Proc sturcture
+#### 1-2-2-2.Proc sturcture
 
 A variable to store a ticket amount is needed. The ticket amount is a cpu share that a process request. I restrict this value to an integer that could get a value from 1 to 100. Its meaning is a percentage of cpu share that a process want to get.
 
@@ -74,7 +74,7 @@ A variable to store a stride is needed. This is determined by dividing an arbitr
 
 A variable to store a count(pass value) is also needed. It is a sum of strides. The scheduler uses this variable to select a process to run.
 
-#### Algorithm
+#### 1-2-2-3.Algorithm
 
 The MLFQ we design uses round robin algorithm. At the first and second queue, a process which uses cpu time longer than time quantum moves to a queue of lower priority. Therefore, round robin algorithm is used in the queue of lowest priority, actually.
 
