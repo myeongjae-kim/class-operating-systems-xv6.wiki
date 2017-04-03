@@ -66,10 +66,20 @@ If a certain time passes, do priority boost. Every process of all queues moves t
 
 A large number is needed to indicate the whole cpu resource. It could be an arbitrary number.
 
-#### Proc sturcture //TODO
+#### Proc sturcture
 
-a variable to store a ticket amount.
+A variable to store a ticket amount is needed. The ticket amount is a cpu share that a process request. I restrict this value to an integer that could get a value from 1 to 100. Its meaning is a percentage of cpu share that a process want to get.
 
-a variable to store a stride.
+A variable to store a stride is needed. This is determined by dividing an arbitrary large number with the ticket amount. The  arbitrary large number is a constant.
 
-a variable to store a count(pass value).
+A variable to store a count(pass value) is also needed. It is a sum of strides. The scheduler uses this variable to select a process to run.
+
+#### Algorithm
+
+The MLFQ we design uses round robin algorithm. At the first and second queue, a process which uses cpu time longer than time quantum moves to a queue of lower priority. Therefore, round robin algorithm is used in the queue of lowest priority, actually.
+
+The stride algorithm is the alternative algorithm of the round robin algorithm in the queue of lowest priority. In the first and second queue, remaining processes are using a cpu time very short. They are not needed to be scheduled by stride algorithm. Furthermore, the stride algorithm is not a good choice when controlling a lot of I/O jobs.
+
+A system call whose name is 'cpu_share' modify the value of a ticket amount variable. There should be a default ticket amount. If a process does not call 'cpu_share', it gets a default ticket amount and a default stride.
+
+We use the stride algorithm in the queue of lowest priority. As entering this queue, the process's pass value will be the lowest value of pass values in the queue for preventing monopolizing the cpu. The lowest priority queue is implemented with a heap structure to select a process of minimum pass value. The process of a minimum pass value will be run.
