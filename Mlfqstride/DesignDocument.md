@@ -1,72 +1,102 @@
-# 1.MLFQ and Stride Scheduling Design Document
+# 1. MLFQ and Stride Scheduling Design Document
 
-## 1-1.MLFQ
-### 1-1-1.Requirements
+## 1-1. MLFQ
+### 1-1-1. Requirements:
 
 #### 3-level feedback queue
 
 - Round Robin
-  - Time quantum
-      - 1st queue: 1t
-      - 2nd queue: 2t
-      - 3rd queue: 4t
+  - Time quantum (a one tick is 10ms in the xv6)
+      - 1st queue: 5 ticks
+      - 2nd queue: 10 ticks
+      - 3rd queue: 20 ticks
   - Priority boost
+      - Every 100 ticks
+- Assuming that there is no *gambling the scheduler* situation.
+- System Call
+  - int sys_yield(void)
+  - int sys_getlev(void)
 
-### 1-1-2.Design
+### 1-1-2. Design
 
-#### 	1-1-2-1.Global Variable
+#### 1-1-2-0. #define MJ_DEBUGGING
 
-The 'ticks' is the name of global variable showing how many clocks have passed. We can use this variable to check a cpu time that a process uses. Subtract the 'ticks' of the start of process job from the 'ticks' of the end of it. Then we can get the cpu time that the process uses.
+\#define MJ_DEBUGGING is in 'param.h'. If it is defined, debugging messages are printed.
 
-The type of the 'ticks' is 'uint'. There is a probability of overflowing. If the 'ticks' of the end is smaller than 'ticks' of the start, invert the order of operands.
+#### 	~~1-1-2-1. Static Variable~~
 
-#### 	1-1-2-2.Proc structure
+~~**char proc_states[NPROC]**~~
+~~This array shows a status of a process regardless of its MLFQ level.~~ 
 
-There should be a variable in a proc structure which stores the cpu time that a process uses.
+~~As the xv6 allows processes to be created maximum 64, I am not going to change the maximum number. 64 is defined as NPROC in 'defs.h'. If I make three queues, 192(=64 * 3) proc structure pointers are made. A state of a process is in proc strucutre so when the xv6 makes a new process, it should traverse whole three queue to find unused number (and this number is 0~63). This is inefficient and I have made an array of process states to solve the inefficiency. When creating or terminating a process, proc_states is used to show a state of the process pointer.~~
 
-Another variable is needed which holds a time quantum of the queue it is belong to. This variable is used whether a process yields or not.
+#### 	1-1-2-2. Proc structure
 
-The other variable is needed to sum up cpu times a process uses. This variable is used to prevent gaming.
+**int tick_used**
+There should be a variable in a proc structure which stores the cpu time that a process uses. It is incremented at every tick and is reinitialized to zero only when priority_boost() is called. Later, this variable could be used to protect the scheduler from gaming.
 
-#### 	1-1-2-3.Queues
+**int time_quantum_used**
+This variable is used to get the timing of call yield(). Like tick_used, it is increased at every tick and reinitialized to zero in priority_boost() and before yield(). It also should be initialized when a process relinquish cpu resource.
 
-We need three queues.
+**int level_of_MLFQ**
+This variable represents the level of queue a process is belong to.
 
-xv6 has only one queue(whose name is ptable) for process scheduling. Make three queues as using arrary. Three queues need time quantum variable respectively. Add a variable to ptable structure to indicate a time quantum of a queue. The other variable should be added to indicate a time allotment of each queue for preventing gaming. These variables should be initialized in pinit().
+These three variable is initialized in fork().
 
-Each level of queue adopts Round Robin policy.
+#### 1-1-2-3. System Calls
 
-#### 	1-1-2-4.Algorithm
+**int sys_yield()**
+Call yield() which is already existing function.
 
-When a process is executed, it is belong to the queue of highest priority. If a process job is done within the time quantum of highest queue, it goes to the end of the same queue. If a process job is not done within the time quantum, it goes to the end of a queue of next priority and yields. 
+**int sys_getlev(void)**
+Return the variable levelOfMLFQ that is in the proc structure.
 
-If a queue of highest priority is empty, run a runnable process in the queue of second priority, If it is empty, run a runnable process in the queue of last priority. If a process job is not done within the time quantum of the last queue, the process yields and goes to the end of the same queue.
+#### 	1-1-2-4. ptable(Queues)
 
-If a process uses cpu times more than the allotment of the queue, it moves to the queue of next priority, and the variable showing cpu times is initialized to zero.
+We need three queues, but it is implemented in a one queue. The three queues will be implemeneted logically in a queue.
 
-If a certain time passes, do priority boost. Every process of all queues moves to the first queue.
+**struct proc proc\[NPROC\]**
+The xv6 has only one queue in ptable for process scheduling. It is an array of proc structure and the name of the array is 'proc'. The 'NPROC' is already defined as 64 which means the maximum number of processes the xv6 can handle.
 
-## 1-2.Combining the stride scheduling algorithm with MLFQ
+**int time_quantum[NMLFQ]**
+This variable is needed to holds a time quantum of a queue. It is used whether a process yields or not. It is initialized in pinit().
 
-### 1-2-1.Requirements
+**int get_time_quantum(int level)**
+This is a function that returns a value of time_quantum[level] which is in ptable.
 
-#### 1-2-1-1.System Call
+#### 	1-1-2-5. Algorithm
 
-- Make the system call (i.e. cpu_share) that requests the portion of CPU andguarantees the calling process to be allocated that CPU time.
+**Finding a process to be run**
+To find a process to be run, the queue which name is 'proc' could be traversed up to three times(three is the number of logical queues). Find a process whose level_of_MLFQ is 0. If it cannot be found, find a process whose level_of_MLFQ is smaller or equal to 1. This procedure is repeated to the last level. 
 
-#### 1-2-1-2.CPU Share
+**Moving a process to the lower level**
+When a process uses whole time quantum, it should be moved to the lower level of queue. This moving could be made by increasing the value of the variable whose name is 'level_of_MLFQ' in proc structure. If a process is in last level, do nothing.
 
-- Total stride processes are able to get at most 80% of CPU time.
-- Exceptionhandling is needed for exceeding request.
-- The rest 20% of CPU time should run for the MLFQ scheduling which is the default scheduling in this project.
+**priority_boost()**
+The priority boost should be executed at every 100 ticks. When a value of the variable 'ticks' is multiples of 100, do boost. It is implemented in 'proc.c' as a function and called in 'trap.c'. In every process, the three variables whose names are 'level_of_MLFQ' and 'tick_used' and 'time_quantum_used' are set to zero. It means that all processes are in the highest level of queue, and they can use cpu time at most five ticks. 
 
-### 1-2-2.Design
 
-#### 1-2-2-1.Global Variable
+
+## 1-2. Combining the stride scheduling algorithm with MLFQ
+
+### 1-2-1. Requirements
+
+- System Calls
+  - Make the system call (i.e. cpu_share) that requests the portion of CPU andguarantees the calling process to be allocated that CPU time.
+- CPU Share
+  - Total stride processes are able to get at most 80% of CPU time.
+  - Exceptionhandling is needed for exceeding request.
+  - The rest 20% of CPU time should run for the MLFQ scheduling which is the default scheduling in this project.
+
+### 1-2-2. Design
+
+//TODO. rand() will be used as a selector choosing the MLFQ or the stride algorithm.
+
+#### 1-2-2-1. Global Variable
 
 A large number is needed to indicate the whole cpu resource. It could be an arbitrary number.
 
-#### 1-2-2-2.Proc sturcture
+#### 1-2-2-2. Proc sturcture
 
 A variable to store a ticket amount is needed. The ticket amount is a cpu share that a process request. I restrict this value to an integer that could get a value from 1 to 100. Its meaning is a percentage of cpu share that a process want to get.
 
@@ -74,7 +104,7 @@ A variable to store a stride is needed. This is determined by dividing an arbitr
 
 A variable to store a count(pass value) is also needed. It is a sum of strides. The scheduler uses this variable to select a process to run.
 
-#### 1-2-2-3.Algorithm
+#### 1-2-2-3. Algorithm
 
 The MLFQ we design uses round robin algorithm. At the first and second queue, a process which uses cpu time longer than time quantum moves to a queue of lower priority. Therefore, round robin algorithm is used in the queue of lowest priority, actually.
 
