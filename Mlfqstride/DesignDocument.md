@@ -146,7 +146,7 @@ A large number is needed to indicate a large number which will be divided by req
 
 #### 1-2-2-2. Proc sturcture
 
-**Every variable newly declared in proc structure should be reinitialized same as already declared variable in wait().**
+**Every variable newly declared in proc structure should be reinitialized in wait() same as already declared variable.**
 
 **int cpu_share**
 
