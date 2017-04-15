@@ -139,8 +139,6 @@ My MLFQ algorithm is quite complicating because I did not use physical queues. I
 
 ### 1-2-2. Design
 
-//TODO. rand() will be used as a selector choosing the MLFQ or the stride algorithm.
-
 #### 1-2-2-1. Global Variable
 
 **\#define NSTRIDE 10000**
