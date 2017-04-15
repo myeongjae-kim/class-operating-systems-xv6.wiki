@@ -220,4 +220,4 @@ When a process is done, the pointer of the process should be removed in the stri
 
 ------
 
-The scheduler is quite fast when the first of implementation, but I refactored my codes for readibility and made functions to reduce the complexity of the scheduler code. Then it slightly slowed down. The fast version is in branch whose name is [xv6stride_MLFQ_fast(not_refactored)](https://hconnect.hanyang.ac.kr/2017_ELE3021_13064/2017_ELE3021_2012027390/tree/xv6_stride_MLFQ_fast_(not_refactored))
+The scheduler is quite fast when the first of implementation, but I refactored my codes for readibility and made functions to reduce the complexity of the scheduler code. Then it slightly slowed down. The fast version is in branch whose name is [xv6stride_MLFQ_fast(not_refactored)](https://hconnect.hanyang.ac.kr/2017_ELE3021_13064/2017_ELE3021_2012027390/tree/xv6_stride_MLFQ_fast_(not_refactored)).
