@@ -39,7 +39,7 @@ This variable is used to get the timing of call yield(). Like tick_used, it is i
 
 This variable represents the level of queue a process is belong to.
 
-These three variable is initialized in fork().
+These three variable is initialized in allocproc().
 
 #### 1-1-2-3. System Calls
 
@@ -67,19 +67,27 @@ This variable is needed to holds a time quantum of a queue. It is used whether a
 
 This variable is used to call priority_boost(). A value becomes equal or more than a hundred, priority_boost() is called, and it is reinitialized.
 
-//TODO
-
 **int queue_level_at_most**
+
+This variable indicates a maximum leve of running process. The level equal or lower than this variable could be run.
 
 **int min_of_run_proc_level**
 
+This variables shows the highest level of run processes.
+
+##### Below three functions are used to access the variable in table.
+
 **int get_time_quantum(int level)**
+
+This function returns a time quantum of argument level. If a process is in stride queue, it returns 1.
 
 **int get_MLFQ_tick_used(void)**
 
-**void increase_MLFQ_tick_used(int add_value)**
+This function returns a value of 'ptable.MLFQ_tick_used'.
 
-Here three functions are used to access the variable in table.
+**void increase_MLFQ_tick_used(void)**
+
+This function add one to 'ptable.MLFQ_tick_used'.
 
 #### 	1-1-2-5. Algorithm
 
@@ -160,7 +168,7 @@ A variable to store a stride is needed. This is determined by dividing an arbitr
 
 A variable to store a count(pass value) is also needed. It is a sum of strides. The scheduler uses this variable to select a process to run.
 
-These variable are initialized in fork().
+These variable are initialized in allocproc().
 
 #### 1-2-2-3. ptable
 
