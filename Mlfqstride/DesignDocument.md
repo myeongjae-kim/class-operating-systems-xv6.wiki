@@ -19,9 +19,9 @@
 
 ### 1-1-2. Design
 
-#### 1-1-2-1. #define MJ_DEBUGGING
+#### 1-1-2-1. Debugging flags
 
-\#define MJ_DEBUGGING is in 'param.h'. If it is defined, debugging messages are printed.
+\#define MJ_DEBUGGING and \#define STRIDE_DEBUGGING are in 'param.h'. If it is defined, debugging messages are printed.
 
 #### 	1-1-2-2. Proc structure
 
@@ -33,7 +33,7 @@ There should be a variable in a proc structure which stores the cpu time that a 
 
 **int time_quantum_used**
 
-This variable is used to get the timing of call yield(). Like tick_used, it is increased at every tick and reinitialized to zero in priority_boost() and before yield(). It also should be initialized when a process relinquish cpu resource.
+This variable is used to get the timing of call yield(). Like tick_used, it is increased at every tick and reinitialized to zero in priority_boost(). The difference is that it is also initialized before yield(). Furthermore, it should be initialized when a process relinquish cpu resource.
 
 **int level_of_MLFQ**
 
@@ -49,7 +49,7 @@ Call yield() which is already existing function.
 
 **int sys_getlev(void)**
 
-Return the variable levelOfMLFQ that is in the proc structure.
+Return the variable 'level_of_MLFQ' that is in the proc structure.
 
 #### 	1-1-2-4. ptable(Queues)
 
