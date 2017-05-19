@@ -43,7 +43,7 @@ A thread dies when it calls thread_exit(). If a thread would like to return a va
 
 The thread_join is like wait(). It waits its threads and clear the resource of threads. It takes the return value which is saved in 'proc->thread_return' and saves it at '*retval' which is the arguemnt of thread_join().
 
-A master thread waits until its thread dies. Every thread has its unique thread ID. thread_join() finds a thread ID, which is its function argument, in 'ptable.proc'. If the zombie thread is not found, thread_join() calls sleep() to wait until its thread calls thread_exit() . The channel value is the address of the master thread. When a thread dies, it calls wakeup().
+If 'thread_join()' has been called, a master thread waits until its thread dies. Every thread has its unique thread ID. thread_join() finds a thread ID, which is its function argument, in 'ptable.proc'. If the zombie thread is not found, thread_join() calls sleep() to wait until its thread calls thread_exit() . The channel value is the address of the master thread. When a thread dies, it calls wakeup().
 
 #### 2-1-2-3. variables
 
