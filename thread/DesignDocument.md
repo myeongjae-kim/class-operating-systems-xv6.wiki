@@ -63,11 +63,11 @@ int next_thread_id: It is in proc.c. It is increased whenever a new thread is ge
 
 **struct proc in 'proc.h'**
 
-'int tid' is in every proc struct. It is initialized in allocproc().
+'int tid': It is in every proc struct. It is initialized in allocproc().
 
-'int pgdir_ref_idx' in proc struct is used to find a counter in 'pgdir_ref'.
+'int pgdir_ref_idx': It is used to find a counter in 'pgdir_ref'.
 
-'void* thread_return' is a variable which saves the value of a thread return.
+'void* thread_return': It is a variable which saves the value of a thread return.
 
 #### 2-1-2-4. functions
 
