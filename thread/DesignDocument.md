@@ -7,17 +7,17 @@
 - A LWP must have a separate stack for independent execution.
 - System Call
   - int thread_create(thread_t * thread, void * (*start_routine)(void *), void *arg)
-    - Copy the master thread but use same address space.
-    - If a call succeedes,  it returns 0. Otherwise, reutrns 1.
+      - Copy the master thread but use same address space.
+      - If a call succeedes,  it returns 0. Otherwise, reutrns 1.
   - void thread_exit(void *retval)
-    - It makes a thread die.
-    - The argument 'retval' is saved to 'thread_return' in proc. This value will be read in thread_join
+      - It makes a thread die.
+      - The argument 'retval' is saved to 'thread_return' in proc. This value will be read in thread_join
   - int thread_join(thread_t thread, void **retval)
-    - Clear resource which is used to run a thread.
-    - If a call succeeds, it return 0. Otherwise, returns 1.
-    - The 'retval' has a value of 'thread_return' in proc structure.
+      - Clear resource which is used to run a thread.
+      - If a call succeeds, it return 0. Otherwise, returns 1.
+      - The 'retval' has a value of 'thread_return' in proc structure.
   - int gettid()
-    - It returns a thread id.
+      - It returns a thread id.
 
 ### 2-1-2. Design
 
