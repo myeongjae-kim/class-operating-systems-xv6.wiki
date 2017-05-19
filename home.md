@@ -4,4 +4,4 @@
 
 [1. MLFQ and Stride scheduling](/mlfqStride)
 
-[2. Light-weight Process Design](/thread)
+[2. Light-weight Process](/thread)
