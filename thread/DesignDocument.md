@@ -1,33 +1,34 @@
-# 2. Light-weight Process Design Document
+2. Light-weight Process Design Document
 
-## 2-1. Light-weight process
-### 2-1-1. Requirements
+2-1. Light-weight process
+
+2-1-1. Requirements
 
 - Each Light-weight process(LWP) shares only its address space but other resources.
 - A LWP must have a separate stack for independent execution.
 - System Call
   - int thread_create(thread_t * thread, void * (*start_routine)(void *), void *arg)
-      - Copy the master thread but use same address space.
-      - If a call succeedes,  it returns 0. Otherwise, reutrns 1.
+    - Copy the master thread but use same address space.
+    - If a call succeedes,  it returns 0. Otherwise, reutrns 1.
   - void thread_exit(void *retval)
-      - It makes a thread die.
-      - The argument 'retval' is saved to 'thread_return' in proc. This value will be read in thread_join
+    - It makes a thread die.
+    - The argument 'retval' is saved to 'thread_return' in proc. This value will be read in thread_join
   - int thread_join(thread_t thread, void **retval)
-      - Clear resource which is used to run a thread.
-      - If a call succeeds, it return 0. Otherwise, returns 1.
-      - The 'retval' has a value of 'thread_return' in proc structure.
+    - Clear resource which is used to run a thread.
+    - If a call succeeds, it return 0. Otherwise, returns 1.
+    - The 'retval' has a value of 'thread_return' in proc structure.
   - int gettid()
-      - It returns a thread id.
+    - It returns a thread id.
 
-### 2-1-2. Design
+2-1-2. Design
 
-#### 2-1-2-1. Debugging flag
+2-1-2-1. Debugging flag
 
-\#define THREAD_DEBUGGING is in 'param.h'. If it is defined, debugging messages are printed.
+#define THREAD_DEBUGGING is in 'param.h'. If it is defined, debugging messages are printed.
 
-#### 2-1-2-2. Idea
+2-1-2-2. Idea
 
-**thread_create()**
+thread_create()
 
 The thread_create() is a combination of fork() and exec(). It makes a LWP by copying a master thread but does not make a new address space. It also changes 'eip' register to run a designated function on a LWP.
 
@@ -35,33 +36,33 @@ A LWP is a process that uses a same address space with its master thread. It is 
 
 There is a case that a master thread dies before the end of other threads. In this case, page table should not be freed until all threads dies. I will use a page table referencing counter to select the timing to free a page table.
 
-**thread_exit()**
+thread_exit()
 
 A thread dies when it calls thread_exit(). If a thread would like to return a value, thread_exit() should be called. The codes are same with exit() except that it saves return value of a thread at 'thread_return' in struct proc. This value is received by thread_join().
 
-**thread_join()**
+thread_join()
 
 The thread_join is like wait(). It waits its threads and clear the resource of threads. It takes the return value which is saved in 'proc->thread_return' and saves it at '*retval' which is the arguemnt of thread_join().
 
 If 'thread_join()' has been called, a master thread waits until its thread dies. Every thread has its unique thread ID. thread_join() finds a thread ID, which is its function argument, in 'ptable.proc'. If a zombie thread is not found, thread_join() calls sleep() to wait until its thread calls thread_exit() . The channel value is the address of the master thread. When a thread dies, it calls wakeup().
 
-#### 2-1-2-3. variables
+2-1-2-3. variables
 
-**types.h**
+types.h
 
 The 'thread_t' is defined in 'types.h'. It is an unsigned int.
 
-**proc.c**
+proc.c
 
-The 'int next_thread_id' in proc.c. It is increased whenever a new thread is generated. This value will be an tid of a thread.
+int next_thread_id: It is in proc.c. It is increased whenever a new thread is generated. This value will be an tid of a thread.
 
-Global variable 'thread_lock' which is a spin lock is in proc.c. It is initialized with 'ptable.lock'.
+'struct spinlock thread_lock': It is a global variable in proc.c. It is initialized with 'ptable.lock'.
 
-'int pgdir_ref[NPROC]' is an array of page table referencing counters.
+'int pgdir_ref[NPROC]': It is an array of page table referencing counters.
 
-'int pgdir_ref_next_idx' is used to allocate a counter to process.
+'int pgdir_ref_next_idx': It is used to allocate a pgdir referencing counter to process.
 
-**struct proc in 'proc.h'**
+struct proc in 'proc.h'
 
 'int tid' is in every proc struct. It is initialized in allocproc().
 
@@ -69,9 +70,9 @@ Global variable 'thread_lock' which is a spin lock is in proc.c. It is initializ
 
 'void* thread_return' is a variable which saves the value of a thread return.
 
-#### 2-1-2-4. functions
+2-1-2-4. functions
 
-**proc.c**
+proc.c
 
 int clear_proc(struct proc *p): it clears the resource of its argument. This is called in wait() and thread_join(). The codes are originally in wait(), but thread_join() should use the same codes, so I made a function for maintainability.
 
@@ -81,9 +82,9 @@ void check_pgdir_counter_and_call_freevm(struct proc *p): It decrease the pgdir 
 
 Every increasing or decreasing a pgdir counter needs locking to prevent a data from racing.
 
-#### 2-1-2-5. problems and solutions
+2-1-2-5. problems and solutions
 
-**problem: the page table should not be deallocated when at least one thread or process is using the table.**
+problem: the page table should not be deallocated when at least one thread or process is using the table.
 
 Solution: The thread stack will be created by calling allocuvm(). A page table referencing counter is an array in 'proc.c', so every thread can reach the same array. We can see how many threads are referencing the page table.
 
@@ -91,6 +92,6 @@ A new page table is generated by 'copyuvm()'. When this funciton is called, a ne
 
 There is another case of making a new page table. In exec(), the new pgdir is generated and its old pgdir is deallocated by calling freevm(). The freeuvm() can be called only when the page table referencing counter is 1. The counter of the pgdir should be decreased, and new counter should be made and increased. 
 
-**Problem: Memory leakage. 'steresstest' in 'threadtest.c' was very hard to solve. 'sz'.**
+Problem: Memory leakage. 'steresstest' in 'threadtest.c' was very hard to solve. 'sz'.
 
 Solution: Remove the stack that a thread has used for memory management. The thread_join() should call 'deallocuvm()'. Then the 'sz' variable of a master thread should be updated. If the 'sz' of the master thread is bigger than new 'sz', which is a return value of 'deallocuvm()', the value of the master thread's 'sz' should be changed to new 'sz'. If not, it does not needed to be changed because there is a empty space between the 'sz' of the master thread and new 'sz'.
