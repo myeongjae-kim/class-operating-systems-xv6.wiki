@@ -1,4 +1,4 @@
-# MLFQ and Stride Scheduling
+# 2. MLFQ and Stride Scheduling
 
 [1. Design Document](./mlfqStride/DesignDocument)
 
