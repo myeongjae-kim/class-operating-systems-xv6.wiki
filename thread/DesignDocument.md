@@ -75,7 +75,7 @@ The 'thread_t' is defined in 'types.h'. It is an unsigned int.
 
 int clear_proc(struct proc *p): it clears the resource of its argument. This is called in wait() and thread_join(). The codes are originally in wait(), but thread_join() should use the same codes, so I made a function for maintainability.
 
-void allocate_new_pgdir_idx(struct proc* p): It allocates a new pgdir idx to a proc struct. This is called when a new thread or process are created.
+void allocate_new_pgdir_idx(struct proc* p): It allocates a new pgdir index to a proc struct. This is called when a new thread or process are created.
 
 void check_pgdir_counter_and_call_freevm(struct proc *p): It decrease the pgdir counter of an argument. If a value of the counter is 1, it makes the counter 0 and call freevm().
 
