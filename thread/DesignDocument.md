@@ -53,7 +53,7 @@ The 'thread_t' is defined in 'types.h'. It is an unsigned int.
 
 **proc.c**
 
-int next_thread_id: It is in proc.c. It is increased whenever a new thread is generated. This value will be an tid of a thread.
+'int next_thread_id': It is in proc.c. It is increased whenever a new thread is generated. This value will be an tid of a thread.
 
 'struct spinlock thread_lock': It is a global variable in proc.c. It is initialized with 'ptable.lock'.
 
