@@ -211,7 +211,13 @@ void common_exit(struct proc* proc): It is made for exit(). A lot of functions n
 
 void remove_thread_stack(struct proc* p): It is made for exit(). It frees the stack a thread have used.
 
+int clear_proc(struct proc *p): It clears the resource the argument proc uses.
+
 #### 2-2-2-5. problems and solutions
+
+**Problem: fork() for threads is not implemented.**
+
+This is the hardest part of the homework. I did all things except fork().
 
 **Problem: When a thread calls exit(), it should control the pipe of a master thread.(exittest2)**
 
