@@ -207,9 +207,9 @@ In the second case, threads are generated in the MLFQ. So what we need to change
 
 **proc.c**
 
-void common_exit(struct proc* proc): It is made for exit().
+void common_exit(struct proc* proc): It is made for exit(). A lot of functions need this code flow so I made it a function.
 
-void remove_thread_stack(struct proc* p): It is made for exit().
+void remove_thread_stack(struct proc* p): It is made for exit(). It frees the stack a thread have used.
 
 #### 2-2-2-5. problems and solutions
 
