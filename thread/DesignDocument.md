@@ -232,3 +232,60 @@ When in the first implementation of threads, I did not give a free space between
 **Problem: In the end of 'stridetest1', trap #14 panic is occurred.**
 
 Solution: There was a bug in a heapifying algorithm. If a last element in the heap(the stride queue) is removed, null pointer referencing is occurred. I fixed it and the algorithm works well.
+
+#### 2-2-2-6. Implementation
+
+**Exit**
+
+The exit() has three cases.
+
+1. A process without any process calls exit().
+2. A master thread(a process) calls exit().
+3. A normal thread(not a master thread) calls exit().
+
+I made a function whose name is 'common_exit()'. What this function does is that close all open files, and delete a process in stride queue only if a process or a thread is in stride queue, and pass abandoned children to init. These codes are executed regardless of above cases.
+
+I made another function whose name is 'clear_proc()'. The codes of the function is clear resources that a process or a thread have used. These codes are originally in wait(), but these are needed when implementing the second and third case.
+
+When a process who has threads calls 'exit()', which is the second case, all threads should be removed. In the 'exit()', all threads die and its resource is cleared.
+
+When a threads calls 'exit()', which is the third case, all threads including the master thread should be removed. In the 'exit()', all threads die and its resource is cleared. There is a sequence. First, all threads without 'exit()' calling thread is removed. Second, the master thread is removed. Finally, the 'exit()' calling thread is removed.
+
+**fork**
+
+I cannot implement 'fork()'. This is very hard to implement for the 'exit()' I implemented.
+
+A thread calls 'fork()' and 'wait()'. A thread should wait a new generated process. In the third case of 'exit()', a master thread(a process) dies and is removed before the end of the 'exit()' calling thread. Here is the point of problem.
+
+**exec**
+
+It works well without any change. I checked how the pthread of linux works, and my xv6 works same.
+
+**sbrk**
+
+There should be a space between thread stacks to use sbrk(). I give 4MB space to every threads, and I passed the test. I learned that the linux gives at least 4MB space to every threads, and a thread generally uses just hundreds bytes. It is enough for thread. 
+
+**kill**
+
+It works well without any change. I saw the codes of kill() and there is no special section for concurrency.
+
+**pipe**
+
+There is a 'ftable.lock' in file system. Whenever a 'ref' is modified, there is already locking code, so I did nothing.
+
+**sleep**
+
+It works well without any change. I saw the codes of sleep() and there is no special section for concurrency.
+
+**stride algorithm**
+
+There is a two case of calling 'set_cpu_share()'. 
+
+1. A process calls 'thread_create()' after it has been moved to stride queue. 
+2. A proess calls 'thread_create()' before moving to stride queue. 
+
+In the first case, threads are generated in the stride queue, so what we need to change is thread_create(). In the end of the 'thread_create()' check whether a process in the stride queue. If a process is in a stride queue, move a new thread from the MLFQ to the stride queue. A funciton whose name is 'set_cpu_share_in_thread_create()' is called for this purpose.
+
+A master thread's 'cpu_share' is preserved in 'original_cpu_share' of proc structure. Each thread including the master thread has cpu_share which is 1/n of 'original_cpu_share. The 'n' of '1/n' is the number of threads. After calling 'set_cpu_share_in_thread_create()', change all threads' 'cpu_share'.
+
+In the second case, threads are generated in the MLFQ. So what we need to change is set_cpu_share(). If a master thread, which is a process having threads, calls set_cpu_share(), we should give 'cpu_share' to other threads. I made a new function whose name is 'set_cpu_share_other_threads()'. This function finds all threads and move them from the MLFQ queue to the stride queue by giving them 'cpu_share' which is '1/n' of 'original_cpu_share'.
