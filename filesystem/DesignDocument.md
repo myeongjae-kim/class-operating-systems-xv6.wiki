@@ -15,8 +15,7 @@
 The test program calls write(), read(), unlink(). I have followed function calls, and there are codes that modifying 'inode'. Below are the codes that needed to be changed to implement double indirect pointers.
 
 **write(), read()**
-
-(write, read 트리 만들기. 그림. 함수스택, user mode, primitive mode 선도 그어주고, 빨간점선.)
+![read_write](/uploads/1e3a224713e1a1ebfcaf56e1969142cf/read_write.png)
 
 ```c
 bmap(){
@@ -37,7 +36,7 @@ bmap(){
 
 **unlink()**
 
-(unlink diagram)
+![unlink](/uploads/b2a899f529ac954a762b55d615ccffe1/unlink.png)
 
 ```c
 itrunc(){
