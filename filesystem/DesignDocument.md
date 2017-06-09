@@ -36,7 +36,7 @@ bmap(){
 
 **unlink()**
 
-![unlink](/uploads/b2a899f529ac954a762b55d615ccffe1/unlink.png)
+<img src="/uploads/b2a899f529ac954a762b55d615ccffe1/unlink.png" alt = "unlink" width="700">
 
 ```c
 itrunc(){
