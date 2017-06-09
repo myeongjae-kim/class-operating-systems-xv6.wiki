@@ -15,7 +15,7 @@
 The test program calls write(), read(), unlink(). I have followed function calls, and there are codes that modifying 'inode'. Below are the codes that needed to be changed to implement double indirect pointers.
 
 **write(), read()**
-![read_write](/uploads/1e3a224713e1a1ebfcaf56e1969142cf/read_write.png | width = 1365 | height = 528)
+<img src="/uploads/1e3a224713e1a1ebfcaf56e1969142cf/read_write.png" alt = "read_write" width=1365 height=528>
 
 ```c
 bmap(){
