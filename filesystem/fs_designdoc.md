@@ -38,7 +38,7 @@ bmap(){
 - **unlink()**
 
 
-<img src="https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/img/unlink.png" alt = "unlink" width="700">
+<img src="https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/img/fs_unlink.png" alt = "unlink" width="700">
 
 ```c
 itrunc(){
