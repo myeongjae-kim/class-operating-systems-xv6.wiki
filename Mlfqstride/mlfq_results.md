@@ -1,4 +1,4 @@
-<img src="/uploads/1595fa64d98759da55d5f08f8921bf06/Screen_Shot_2017-04-23_at_9.15.04_PM.png" alt="test_master result" height="273" width="690">
+[[https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/img/test_master_result.png|test_master_result]]
 It works well.
 
 At most sixty of stride processes could be run simultaneously.
