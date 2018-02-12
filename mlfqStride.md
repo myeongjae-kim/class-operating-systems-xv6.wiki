@@ -1,5 +1,5 @@
 # 1. MLFQ and Stride Scheduling
 
-[1. Design Document](./mlfqStride/DesignDocument)
+[1. Design Document](./mlfq_designdoc)
 
-[2. Results](./mlfqStride/Results)
+[2. Results](./mlfq_results)
