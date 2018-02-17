@@ -4,22 +4,22 @@ Below specification is from [this](https://github.com/hrzon/Class_OperatingSyste
 
 ## Table of Contents
 
-1. Overview
-   1. Light-weight process
-   2. POSIX thread
-2. Implementation Specifications
-   1. Simplified Pthread
-   2. The First Milestone: Basic LWP Operations - Create, Join and Exit
-   3. The Second Milestone: Interaction with other services in xv6
-3. Test Cases
+1. [Overview](#1-overview)
+   1. [Light-weight process]()
+   2. [POSIX thread]()
+2. [Implementation Specifications]()
+   1. [Simplified Pthread]()
+   2. [The First Milestone: Basic LWP Operations - Create, Join and Exit]()
+   3. [The Second Milestone: Interaction with other services in xv6]()
+3. [Test Cases]()
 
 ## [1. Overview](#table-of-contents)
 
-###[1-1. Light-weight process](#table-of-contents)
+### [1-1. Light-weight process](#table-of-contents)
 
    A process is a computer program running on a computer. It is an independent execu- tion object that is a target of a scheduler. Processes have independent resources for execution, such as address spaces and file descriptors. A light-weight process(shortly LWP) is a little different. A LWP is a process that shares resources such as address space with other LWPs, and allows multitasking to be done at the user level. The pur- pose of this project is to improve the multitasking capabilities of xv6 by implementing an abstraction of LWP.
 
-###[1-2. POSIX thread](#table-of-contents)
+### [1-2. POSIX thread](#table-of-contents)
 
    POSIX threads (abbreviated as Pthread) are light-weight processes initially imple- mented in UNIX and the management of pthreads is done through standard pthread APIs provided for writing software allowing parallel execution. Pthread is a com- monly used library on all UNIX-like operating systems. When we write code for a parallel application on Linux, we generally use pthread. This pthread is an imple- mentation of LWP mentioned above. The behavior of pthread will be a good refer- ence for implementing LWP in xv6. In addition, the tests for evaluation follow the behavior of these pthreads unless stated otherwise.
 
