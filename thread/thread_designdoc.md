@@ -3,7 +3,6 @@
 ## Table of Contents
 
 1. [Basic LWP Operations-Create, Join and Exit](#2-1-basic-lwp-operations-create-join-and-exit)
-
    1. [Requirements](#2-1-1-requirements)
    2. [Design](#2-1-2-design)
       1. [Debugging flag](#2-1-2-1-debugging-flag)
@@ -11,25 +10,16 @@
       3. [Variables](#2-1-2-3-variables)
       4. [Functions](#2-1-2-4-functions)
       5. [Problems and solutions](#2-1-2-5-problems-and-solutions)
-
 2. [Interaction with other services in xv6](#2-2-interaction-with-other-services-in-xv6)
-
    1. [Requirements](#2-2-1-requirements)
-
    2. [Design](#2-2-2-design)
-
       1. [Debugging flag](#2-2-2-1-debugging-flag)
       2. [Idea](#2-2-2-2-idea)
-
    3. [Variables](#2-2-2-3-variables)
-
    4. [Functions](#2-2-2-4-functions)
-
    5. [Problems and solutions](#2-2-2-5-problems-and-solutions)
-
    6. [Implementation](#2-2-2-6-implementation)
 
-      ​
 
 ## [2-1. Basic LWP Operations-Create, Join and Exit](#table-of-contents)
 
@@ -320,4 +310,3 @@ In the first case, threads are generated in the stride queue, so what we need to
 A master thread's 'cpu_share' is preserved in 'original_cpu_share' of proc structure. Each thread including the master thread has cpu_share which is 1/n of 'original_cpu_share. The 'n' of '1/n' is the number of threads. After calling 'set_cpu_share_in_thread_create()', change all threads' 'cpu_share'.
 
 In the second case, threads are generated in the MLFQ. So what we need to change is set_cpu_share(). If a master thread, which is a process having threads, calls set_cpu_share(), we should give 'cpu_share' to other threads. I made a new function whose name is 'set_cpu_share_other_threads()'. This function finds all threads and move them from the MLFQ queue to the stride queue by giving them 'cpu_share' which is '1/n' of 'original_cpu_share'.
-
