@@ -4,34 +4,34 @@ Below specification is from [this](https://github.com/hrzon/Class_OperatingSyste
 
 ## Table of Contents
 
-1. Process Scheduler
-   1. Multilevel Feedback Queue Scheduling
-   2. Stride Scheduling
-2. Project Milestones
-   1. The First Milestone
-   2. The Second Milestone
-3. Implementation Specification
-   1. Original xv6 scheduler(default scheduler in xv6)
-   2. MLFQ(Multi-level feedback queue) scheduling
-   3. Stride scheduling
-   4. Required system calls
-   5. Scheduling Scenario
+1. [Process Scheduler](#1-process-scheduler)
+   1. [Multilevel Feedback Queue Scheduling](#1-1-multilevel-feedback-queue-scheduling)
+   2. [Stride Scheduling](#1-2-stride-scheduling)
+2. [Project Milestones](#2-project-milestones)
+   1. [The First Milestone](#2-1-the-first-milestone)
+   2. [The Second Milestone](#2-2-the-second-milestone)
+3. [Implementation Specification](#3-implementation-specification)
+   1. [Original xv6 scheduler(default scheduler in xv6)](#3-1-original-xv6-schedulerdefault-scheduler-in-xv6)
+   2. [MLFQ(Multi-level feedback queue) scheduling](#3-2-mlfqmulti-level-feedback-queue-scheduling)
+   3. [Stride scheduling](#3-3-stride-scheduling)
+   4. [Required system calls](#3-4-required-system-calls)
+   5. [Scheduling Scenario](#3-5-scheduling-scenario)
 
-## 1. Process Scheduler
+## [1. Process Scheduler](#table-of-contents)
 
 CPU scheduling is the basis of multiprogrammed operating systems. The CPU scheduler chooses the best candidate among available processes, and this leads the operating system to make best use of resources efficiently, thus being more productive. There is an operating system module that selects the next jobs to be admitted into the system and the next pro- cess to run. We call the module a process scheduler.In this project, our goal is improving xv6 process scheduler by implementing the process scheduler as a combination of multi-level feedback queue and stride scheduling method.
 
-### 1-1. Multilevel Feedback Queue Scheduling
+### [1-1. Multilevel Feedback Queue Scheduling](#table-of-contents)
 
 Unlike multilevel queue scheduling algorithm where processes are permanently assigned to a queue, multilevel feedback queue scheduling allows a process to move between queues. This movement is facilitated by the characteristic of the CPU burst of the process. If a pro- cess uses too much CPU time, it will be moved to a lower-priority queue. This scheme leaves I/O-bound and interactive processes in the higher priority queues. In addition, a process that waits too long in a lower-priority queue may be moved to a higher priority queue. This form of aging (or priority boosting) also helps to prevent starvation of certain lower priority processes.
 
-### 1-2. Stride Scheduling
+### [1-2. Stride Scheduling](#table-of-contents)
 
 Stride scheduling is a deterministic resource proportional-share algorithm. By interpreting the stake of a resource using the concept of stride the algorithm overcomes unfairness of lottery algorithm which is the basic proportional share scheduling method.
 
-## 2. Project Milestones
+## [2. Project Milestones](#table-of-contents)
 
-### 2-1. The First Milestone.
+### [2-1. The First Milestone.](#table-of-contents)
 
 Design new scheduler with MLFQ and Stride on the abstraction level. Follow steps below, because it should be implemented incrementally.
 
@@ -45,7 +45,7 @@ Design new scheduler with MLFQ and Stride on the abstraction level. Follow steps
    3. The rest 20% of CPU time should run for the MLFQ scheduling which is the  default scheduling in this project.
 3. **Due Date:** April 4
 
-### 2-2. The Second Milestone.
+### [2-2. The Second Milestone.](#table-of-contents)
 
 Implement the newly designed scheduler. Observe its be-haviour and make a report.
 
@@ -54,13 +54,13 @@ Implement the newly designed scheduler. Observe its be-haviour and make a report
 1. For implementation detail, the additional specification will be uploaded soon.
 2. **Due Date:** April 23
 
-## 3. Implementation Specification
+## [3. Implementation Specification](#table-of-contents)
 
-### 3-1. Original xv6 scheduler(default scheduler in xv6)
+### [3-1. Original xv6 scheduler(default scheduler in xv6)](#table-of-contents)
 
 Xv6 uses RR (Round Robin) scheduling as a default scheduling algorithm. When a timer interrupt occurs, a currently running process is switched over to the next runnable process. The time interval between consecutive timer interrupts is called a tick. The default value set for the tick in xv6 is about 10ms.
 
-### 3-2. MLFQ(Multi-level feedback queue) scheduling
+### [3-2. MLFQ(Multi-level feedback queue) scheduling](#table-of-contents)
 
 1. MLFQ consists of three queues with each queue applying the round robin scheduling.
 2. The scheduler chooses a next ready process from MLFQ. If any process is found in the higher priority queue, a process in the lower queue cannot be selected until the upper level queue becomes empty.
@@ -74,13 +74,13 @@ Xv6 uses RR (Round Robin) scheduling as a default scheduling algorithm. When a t
 5. MLFQ should always occupy at least 20% of CPU share.
 6. We assume that there is no gaming the scheduler situation.
 
-### 3-3. Stride scheduling
+### [3-3. Stride scheduling](#table-of-contents)
 
 1. If a process wants to get a certain amount of CPU share, then it invokes a new system call to set the amount of CPU share.
 2. When a process is newly created, it initially enters MLFQ. The process will be managed by the stride scheduler only if the set_cpu_share() system call has been invoked.
 3. The total sum of CPU share requested from processes in the stride queue can not exceed 80% of CPU time. Exception handling needs to be properly imple- mented to handle oversubscribed requests.
 
-### 3-4. Required system calls
+### [3-4. Required system calls](#table-of-contents)
 Following system calls should be newly implemented for this project, and TAs will assume all these system calls are implemented in your xv6 kernel when testing your kernel:
 
 1. yield: yield the cpu to the next process
@@ -91,7 +91,7 @@ Following system calls should be newly implemented for this project, and TAs wil
    1. int sys_set_cpu_share(void) - wrapper
    2. int set_cpu_share(int)
 
-### 3-5. Scheduling Scenario
+### [3-5. Scheduling Scenario](#table-of-contents)
 
 | Event                                 | MLFQ CPU % | Stride CPU % | Total CPU % |
 | ------------------------------------- | ---------- | ------------ | ----------- |
