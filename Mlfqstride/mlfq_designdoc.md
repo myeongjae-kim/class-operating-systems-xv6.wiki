@@ -1,6 +1,30 @@
 # 1. MLFQ and Stride Scheduling Design Document
 
+## Table of Contents
+
+1. [MLFQ](#1-1-mlfq)
+   1. [Requirements](#1-1-1-requirements)
+      1. [3-level feedback queue](#3-level-feedback-queue)
+   2. [Design](#1-1-2-design)
+      1. [Debugging flags](#1-1-2-1-debugging-flags)
+      2. [Proc structure](#1-1-2-2-proc-structure)
+      3. [System Calls](#1-1-2-3-system-calls)
+      4. [ptable(Queues)](#1-1-2-4-ptablequeues)
+      5. [Algorithm](#1-1-2-5-algorithm)
+2. [Combining the stride scheduling algorithm with MLFQ](#1-2-combining-the-stride-scheduling-algorithm-with-mlfq)
+   1. [Requirements](#1-2-1-requirements)
+   2. [Design](#1-2-2-design)
+      1. [Global Variable](#1-2-2-1-global-variable)
+      2. [Proc structure](#1-2-2-2-proc-sturcture)
+      3. [ptable](#1-2-2-3-ptable)
+      4. [System calls](#1-2-2-4-system-calls)
+      5. [Variables in scheduler()](#1-2-2-5-variables-in-scheduler)
+      6. [Algorithm](#1-2-2-6-algorithm)
+
+
+
 ## 1-1. MLFQ
+
 ### 1-1-1. Requirements:
 
 #### 3-level feedback queue
