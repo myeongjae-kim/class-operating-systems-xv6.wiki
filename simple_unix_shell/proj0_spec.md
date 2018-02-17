@@ -1,5 +1,7 @@
 # 0. Simple Unix Shell: Specification
 
+Below specification is from <a href="https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/reqs/project01_simple_unix_shell.pdf">this</a> document.
+
 - This project is for the Linux, not xv6.
 - In this programming assignment, you will implement a simple user-level command line interpreter. (also called shell)
 - Basically, shell operates in this way : when user types command to the prompt, shell creates a child process and execute the command.
