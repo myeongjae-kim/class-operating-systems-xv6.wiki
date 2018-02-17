@@ -20,11 +20,7 @@ When the shell meets "quit", it terminates.
 
 ## Flow Chart
 
-순서도 파워포인트로 그려서
-
-
-
-
+<img src="https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/img/shell_flow.png" width="454" alt="shell flow chart">
 
 ## Functions
 
