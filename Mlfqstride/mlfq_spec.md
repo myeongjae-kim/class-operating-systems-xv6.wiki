@@ -31,67 +31,67 @@ Stride scheduling is a deterministic resource proportional-share algorithm. By i
 
 ## 2. Project Milestones
 
-1. ### The First Milestone.
+### 2-1. The First Milestone.
 
-   Design new scheduler with MLFQ and Stride on the abstraction level. Follow steps below, because it should be implemented incrementally.
+Design new scheduler with MLFQ and Stride on the abstraction level. Follow steps below, because it should be implemented incrementally.
 
-   1. First step: MLFQ
-      1. 3-level feedback queue.
-      2. Each level of queue adopts Round Robin policy with t, 2t, 4t time quantum  respectively.
-      3. To prevent starvation, priority boost is required.
-   2. Second step: Combine the *stride scheduling* algorithm with MLFQ
-      1. Make the system call (i.e. cpu_share) that requests the portion of CPU and guarantees the calling process to be allocated that CPU time.
-      2. Total stride processes are able to get at most 80% of CPU time. Exception handling is needed for exceeding request.
-      3. The rest 20% of CPU time should run for the MLFQ scheduling which is the  default scheduling in this project.
-   3. **Due Date:** April 4
+1. First step: MLFQ
+   1. 3-level feedback queue.
+   2. Each level of queue adopts Round Robin policy with t, 2t, 4t time quantum  respectively.
+   3. To prevent starvation, priority boost is required.
+2. Second step: Combine the *stride scheduling* algorithm with MLFQ
+   1. Make the system call (i.e. cpu_share) that requests the portion of CPU and guarantees the calling process to be allocated that CPU time.
+   2. Total stride processes are able to get at most 80% of CPU time. Exception handling is needed for exceeding request.
+   3. The rest 20% of CPU time should run for the MLFQ scheduling which is the  default scheduling in this project.
+3. **Due Date:** April 4
 
-2. ### The Second Milestone.
+### 2-2. The Second Milestone.
 
-   Implement the newly designed scheduler. Observe its be-haviour and make a report.
+Implement the newly designed scheduler. Observe its be-haviour and make a report.
 
-   **IMPORTANT**: Never proceed to this milestone unless your design gets confirmed by TAs or the professor.
+**IMPORTANT**: Never proceed to this milestone unless your design gets confirmed by TAs or the professor.
 
-   1. For implementation detail, the additional specification will be uploaded soon.
-   2. **Due Date:** April 23
+1. For implementation detail, the additional specification will be uploaded soon.
+2. **Due Date:** April 23
 
 ## 3. Implementation Specification
 
-1. ### Original xv6 scheduler(default scheduler in xv6)
+### 3-1. Original xv6 scheduler(default scheduler in xv6)
 
-   Xv6 uses RR (Round Robin) scheduling as a default scheduling algorithm. When a timer interrupt occurs, a currently running process is switched over to the next runnable process. The time interval between consecutive timer interrupts is called a tick. The default value set for the tick in xv6 is about 10ms.
+Xv6 uses RR (Round Robin) scheduling as a default scheduling algorithm. When a timer interrupt occurs, a currently running process is switched over to the next runnable process. The time interval between consecutive timer interrupts is called a tick. The default value set for the tick in xv6 is about 10ms.
 
-2. ### MLFQ(Multi-level feedback queue) scheduling
+### 3-2. MLFQ(Multi-level feedback queue) scheduling
 
-   1. MLFQ consists of three queues with each queue applying the round robin scheduling.
-   2. The scheduler chooses a next ready process from MLFQ. If any process is found in the higher priority queue, a process in the lower queue cannot be selected until the upper level queue becomes empty.
-   3. Each queue has different time quantum.
-      1. The highest priority queue: 5ticks
-      2. Middle priorit yqueue: 10ticks
-      3. The lowest priority queue: 20ticks
-   4. To prevent starvation, priority boosting needs to be performed periodically.
-      1. The priority boosting is the only way to move the process upward.
-      2. Frequency of the priority boosting: 100ticks
-   5. MLFQ should always occupy at least 20% of CPU share.
-   6. We assume that there is no gaming the scheduler situation.
+1. MLFQ consists of three queues with each queue applying the round robin scheduling.
+2. The scheduler chooses a next ready process from MLFQ. If any process is found in the higher priority queue, a process in the lower queue cannot be selected until the upper level queue becomes empty.
+3. Each queue has different time quantum.
+   1. The highest priority queue: 5ticks
+   2. Middle priorit yqueue: 10ticks
+   3. The lowest priority queue: 20ticks
+4. To prevent starvation, priority boosting needs to be performed periodically.
+   1. The priority boosting is the only way to move the process upward.
+   2. Frequency of the priority boosting: 100ticks
+5. MLFQ should always occupy at least 20% of CPU share.
+6. We assume that there is no gaming the scheduler situation.
 
-3. ## Stride scheduling
+### 3-3. Stride scheduling
 
-   1. If a process wants to get a certain amount of CPU share, then it invokes a new system call to set the amount of CPU share.
-   2. When a process is newly created, it initially enters MLFQ. The process will be managed by the stride scheduler only if the set_cpu_share() system call has been invoked.
-   3. The total sum of CPU share requested from processes in the stride queue can not exceed 80% of CPU time. Exception handling needs to be properly imple- mented to handle oversubscribed requests.
+1. If a process wants to get a certain amount of CPU share, then it invokes a new system call to set the amount of CPU share.
+2. When a process is newly created, it initially enters MLFQ. The process will be managed by the stride scheduler only if the set_cpu_share() system call has been invoked.
+3. The total sum of CPU share requested from processes in the stride queue can not exceed 80% of CPU time. Exception handling needs to be properly imple- mented to handle oversubscribed requests.
 
-4. ## Required system calls
-   Following system calls should be newly implemented for this project, and TAs will assume all these system calls are implemented in your xv6 kernel when testing your kernel:
+### 3-4. Required system calls
+Following system calls should be newly implemented for this project, and TAs will assume all these system calls are implemented in your xv6 kernel when testing your kernel:
 
-   1. yield: yield the cpu to the next process
-      1. int sys_yield(void)
-   2. getlev: get the level of current process ready queue of MLFQ. Returns one of the index of MLFQ (0/1/2)
-      1. int sys_getlev(void)
-   3. set_cpu_share: inquires to obtain cpu share(%).
-      1. int sys_set_cpu_share(void) - wrapper
-      2. int set_cpu_share(int)
+1. yield: yield the cpu to the next process
+   1. int sys_yield(void)
+2. getlev: get the level of current process ready queue of MLFQ. Returns one of the index of MLFQ (0/1/2)
+   1. int sys_getlev(void)
+3. set_cpu_share: inquires to obtain cpu share(%).
+   1. int sys_set_cpu_share(void) - wrapper
+   2. int set_cpu_share(int)
 
-5. ## Scheduling Scenario
+### 3-5. Scheduling Scenario
 
 | Event                                 | MLFQ CPU % | Stride CPU % | Total CPU % |
 | ------------------------------------- | ---------- | ------------ | ----------- |
