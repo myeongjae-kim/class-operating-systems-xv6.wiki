@@ -24,4 +24,12 @@ When the shell meets "quit", it terminates.
 
 ## Functions
 
-쓰인 함수들. 뭐하는 애들인지 설명해라
+`void readInstruction(const char\* const filePath);`
+
+This function reads instructions from a file. If you insert path of standard input(/dev/fd/0), the shell operates as an interactive mode.
+
+It reads each instruction in the file, and call `parseAndExecute()`. An argument of function call is an instruction.
+
+`void parseAndExecute(char* const instruction, int* const numOfChildProcs);`
+
+This function executes instruction and return the number of children processes via the second argument. It executes all of programs in one instruction simultaneously.
