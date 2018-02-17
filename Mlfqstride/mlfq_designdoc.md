@@ -23,11 +23,11 @@
 
 
 
-## 1-1. MLFQ
+## [1-1. MLFQ](#table-of-contents)
 
-### 1-1-1. Requirements:
+### [1-1-1. Requirements:](#table-of-contents)
 
-#### 3-level feedback queue
+#### [3-level feedback queue](#table-of-contents)
 
 - Round Robin
   - Time quantum (a one tick is 10ms in the xv6)
@@ -41,13 +41,13 @@
   - int sys_yield(void)
   - int sys_getlev(void)
 
-### 1-1-2. Design
+### [1-1-2. Design](#table-of-contents)
 
-#### 1-1-2-1. Debugging flags
+#### [1-1-2-1. Debugging flags](#table-of-contents)
 
 \#define MJ_DEBUGGING and \#define STRIDE_DEBUGGING are in 'param.h'. If it is defined, debugging messages are printed.
 
-#### 	1-1-2-2. Proc structure
+#### 	[1-1-2-2. Proc structure](#table-of-contents)
 
 **Every variable newly declared in proc structure should be reinitialized same as already declared variable in wait().**
 
@@ -65,7 +65,7 @@ This variable represents the level of queue a process is belong to.
 
 These three variable is initialized in allocproc().
 
-#### 1-1-2-3. System Calls
+#### [1-1-2-3. System Calls](#table-of-contents)
 
 **int sys_yield()**
 
@@ -75,7 +75,7 @@ Call yield() which is already existing function.
 
 Return the variable 'level_of_MLFQ' that is in the proc structure.
 
-#### 	1-1-2-4. ptable(Queues)
+#### 	[1-1-2-4. ptable(Queues)](#table-of-contents)
 
 We need three queues, but it is implemented in a one queue. The three queues will be implemeneted logically in a queue.
 
@@ -113,7 +113,7 @@ This function returns a value of 'ptable.MLFQ_tick_used'.
 
 This function add one to 'ptable.MLFQ_tick_used'.
 
-#### 	1-1-2-5. Algorithm
+#### 	[1-1-2-5. Algorithm](#table-of-contents)
 
 My algorithm is basically same with xv6's. I use a same process array which name is 'ptable.proc'. I implemented MFLQ logically. Every process has an integer variable 'level_of_MLFQ'. It indicates a level of queue that a process belong to.
 
@@ -158,9 +158,9 @@ The priority boost should be executed when MLFQ_tick_used is equal or larger tha
 
 My MLFQ algorithm is quite complicating because I did not use physical queues. I expect that, however, my xv6 is faster than other xv6s that using physical queue because I did not use insert, find and delete function when controlling queues.
 
-## 1-2. Combining the stride scheduling algorithm with MLFQ
+## [1-2. Combining the stride scheduling algorithm with MLFQ](#table-of-contents)
 
-### 1-2-1. Requirements
+### [1-2-1. Requirements](#table-of-contents)
 
 - System Calls
   - Make the system call (i.e. cpu_share) that requests the portion of CPU andguarantees the calling process to be allocated that CPU time.
@@ -169,14 +169,14 @@ My MLFQ algorithm is quite complicating because I did not use physical queues. I
   - Exception handling is needed for exceeding request.
   - The rest 20% of CPU time should run for the MLFQ scheduling which is the default scheduling in this project.
 
-### 1-2-2. Design
+### [1-2-2. Design](#table-of-contents)
 
-#### 1-2-2-1. Global Variable
+#### [1-2-2-1. Global Variable](#table-of-contents)
 
 **\#define NSTRIDE 10000**
 A large number is needed to indicate a large number which will be divided by required cpu share. It is defined in 'param.h'
 
-#### 1-2-2-2. Proc sturcture
+#### [1-2-2-2. Proc sturcture](#table-of-contents)
 
 **Every variable newly declared in proc structure should be reinitialized in wait() same as already declared variable.**
 
@@ -194,7 +194,7 @@ A variable to store a count(pass value) is also needed. It is a sum of strides. 
 
 These variable are initialized in allocproc().
 
-#### 1-2-2-3. ptable
+#### [1-2-2-3. ptable](#table-of-contents)
 
 **struct proc* stride_queue[NPROC + 1]**
 
@@ -220,7 +220,7 @@ The value in this variable is an average of MLFQ_time_quantum array.
 
 If argument is smaller than zero or bigger than eighty, it returns -1. Otherwise, it returns zero.
 
-#### 1-2-2-4. System Calls.
+#### [1-2-2-4. System Calls](#table-of-contents)
 
 **int set_cpu_share(int)**
 
@@ -237,7 +237,7 @@ If the function is normal state, reutrn zero.
 
 When a process in the stride queue, deletion is executed in exit() funtion.
 
-#### 1-2-2-5. Variables in scheduler()
+#### [1-2-2-5. Variables in scheduler()](#table-of-contents)
 
 **int choosing_stride_or_MLFQ**
 
@@ -255,7 +255,7 @@ By the scheduling algorithm I made, the status of the MLFQ can be effected by th
 
 If a process in the MLFQ is so fast that it does not use at least one cpu clock, we cannot control the cpu resource because a process in the stride queue use a one clock. In this situation, the cpu resource is concentrated to a process in the stride queue. This variable back-ups the value of MLFQ_tick_used to check whether a process uses at least a one clock or not.
 
-#### 1-2-2-6. Algorithm
+#### [1-2-2-6. Algorithm](#table-of-contents)
 
 **Basic Algorithm**
 
