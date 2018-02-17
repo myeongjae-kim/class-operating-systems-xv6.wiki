@@ -1,8 +1,39 @@
 # 2. Light-weight Process Design Document
 
-## 2-1. Basic LWP Operations-Create, Join and Exit
+## Table of Contents
 
-### 2-1-1. Requirements
+1. [Basic LWP Operations-Create, Join and Exit](#2-1-basic-lwp-operations-create-join-and-exit)
+
+   1. [Requirements](#2-1-1-requirements)
+   2. [Design](#2-1-2-design)
+      1. [Debugging flag](#2-1-2-1-debugging-flag)
+      2. [Idea](#2-1-2-2-idea)
+      3. [Variables](#2-1-2-3-variables)
+      4. [Functions](#2-1-2-4-functions)
+      5. [Problems and solutions](#2-1-2-5-problems-and-solutions)
+
+2. [Interaction with other services in xv6](#2-2-interaction-with-other-services-in-xv6)
+
+   1. [Requirements](#2-2-1-requirements)
+
+   2. [Design](#2-2-2-design)
+
+      1. [Debugging flag](#2-2-2-1-debugging-flag)
+      2. [Idea](#2-2-2-2-idea)
+
+   3. [Variables](#2-2-2-3-variables)
+
+   4. [Functions](#2-2-2-4-functions)
+
+   5. [Problems and solutions](#2-2-2-5-problems-and-solutions)
+
+   6. [Implementation](#2-2-2-6-implementation)
+
+      ​
+
+## [2-1. Basic LWP Operations-Create, Join and Exit](#table-of-contents)
+
+### [2-1-1. Requirements](#table-of-contents)
 
 - Each Light-weight process(LWP) shares only its address space but other resources.
 - A LWP must have a separate stack for independent execution.
@@ -20,13 +51,13 @@
   - int gettid()
       - It returns a thread id.
 
-### 2-1-2. Design
+### [2-1-2. Design](#table-of-contents)
 
-#### 2-1-2-1. Debugging flag
+#### [2-1-2-1. Debugging flag](#table-of-contents)
 
 \#define THREAD_DEBUGGING is in 'param.h'. If it is defined, debugging messages are printed.
 
-#### 2-1-2-2. Idea
+#### [2-1-2-2. Idea](#table-of-contents)
 
 **thread_create()**
 
@@ -46,7 +77,7 @@ The thread_join is like wait(). It waits its threads and clear the resource of t
 
 If 'thread_join()' has been called, a master thread waits until its thread dies. Every thread has its unique thread ID. thread_join() finds a thread ID, which is its function argument, in 'ptable.proc'. If a zombie thread is not found, thread_join() calls sleep() to wait until its thread calls thread_exit() . The channel value is the address of the master thread. When a thread dies, it calls wakeup().
 
-#### 2-1-2-3. variables
+#### [2-1-2-3. variables](#table-of-contents)
 
 **types.h**
 
@@ -70,7 +101,7 @@ The 'thread_t' is defined in 'types.h'. It is an unsigned int.
 
 'void* thread_return': It is a variable which saves the value of a thread return.
 
-#### 2-1-2-4. functions
+#### [2-1-2-4. functions](#table-of-contents)
 
 **proc.c**
 
@@ -82,7 +113,7 @@ void check_pgdir_counter_and_call_freevm(struct proc *p): It decrease the pgdir 
 
 Every increasing or decreasing a pgdir counter needs locking to prevent a data from racing.
 
-#### 2-1-2-5. problems and solutions
+#### [2-1-2-5. problems and solutions](#table-of-contents)
 
 **Problem:** the page table should not be deallocated when at least one thread or process is using the table.
 
@@ -96,9 +127,9 @@ There is another case of making a new page table. In exec(), the new pgdir is ge
 
 **Solution:** Remove the stack that a thread has used for memory management. The thread_join() should call 'deallocuvm()'. Then the 'sz' variable of a master thread should be updated. If the 'sz' of the master thread is bigger than new 'sz', which is a return value of 'deallocuvm()', the value of the master thread's 'sz' should be changed to new 'sz'. If not, it does not needed to be changed because there is a empty space between the 'sz' of the master thread and new 'sz'.
 
-## 2-2. Interaction with other services in xv6
+## [2-2. Interaction with other services in xv6](#table-of-contents)
 
-### 2-2-1. Requirements
+### [2-2-1. Requirements](#table-of-contents)
 
 - Exit (When a LWP calls 'exit()')
   - All LWPs are terminated and all resource used for each LWP must be cleaned up.
@@ -127,13 +158,13 @@ There is another case of making a new page table. In exec(), the new pgdir is ge
     - When a process is already being scheduled by Stride scheduler, subsequent threads spawned in the process will share the times slice for the process.
   - When a thread in Stride scheduler dies, its cpu share is returned to a master thread.
 
-### 2-2-2. Design
+### [2-2-2. Design](#table-of-contents)
 
-#### 2-2-2-1. Debugging flag
+#### [2-2-2-1. Debugging flag](#table-of-contents)
 
 \#define THREAD_DEBUGGING is in 'param.h'. If it is defined, debugging messages are printed.
 
-#### 2-2-2-2. Idea
+#### [2-2-2-2. Idea](#table-of-contents)
 
 **Exit**
 
@@ -191,7 +222,7 @@ In the first case, threads are generated in the stride queue. So what we need to
 
 In the second case, threads are generated in the MLFQ. So what we need to change is set_cpu_share(). If a master thread, which is a process having threads, calls set_cpu_share(), we should give cpu_share to other threads.
 
-#### 2-2-2-3. variables
+#### [2-2-2-3. variables](#table-of-contents)
 
 **struct proc in 'proc.h'**
 
@@ -199,7 +230,7 @@ In the second case, threads are generated in the MLFQ. So what we need to change
 
 'int original_cpu_share': This is for stride algorithm. It is the sum of all cpu_share of threads.
 
-#### 2-2-2-4. functions
+#### [2-2-2-4. functions](#table-of-contents)
 
 **proc.h**
 
@@ -213,7 +244,7 @@ void remove_thread_stack(struct proc* p): It is made for exit(). It frees the st
 
 int clear_proc(struct proc *p): It clears the resource the argument proc uses.
 
-#### 2-2-2-5. problems and solutions
+#### [2-2-2-5. problems and solutions](#table-of-contents)
 
 **Problem: fork() for threads is not implemented.**
 
@@ -233,7 +264,7 @@ When in the first implementation of threads, I did not give a free space between
 
 Solution: There was a bug in a heapifying algorithm. If a last element in the heap(the stride queue) is removed, null pointer referencing is occurred. I fixed it and the algorithm works well.
 
-#### 2-2-2-6. Implementation
+#### [2-2-2-6. Implementation](#table-of-contents)
 
 **Exit**
 
@@ -289,3 +320,4 @@ In the first case, threads are generated in the stride queue, so what we need to
 A master thread's 'cpu_share' is preserved in 'original_cpu_share' of proc structure. Each thread including the master thread has cpu_share which is 1/n of 'original_cpu_share. The 'n' of '1/n' is the number of threads. After calling 'set_cpu_share_in_thread_create()', change all threads' 'cpu_share'.
 
 In the second case, threads are generated in the MLFQ. So what we need to change is set_cpu_share(). If a master thread, which is a process having threads, calls set_cpu_share(), we should give 'cpu_share' to other threads. I made a new function whose name is 'set_cpu_share_other_threads()'. This function finds all threads and move them from the MLFQ queue to the stride queue by giving them 'cpu_share' which is '1/n' of 'original_cpu_share'.
+
