@@ -1,6 +1,6 @@
 # Learning OS with xv6
 
-## The Project List
+## Projects List
 
 [0. Simple Unix Shell](./shell)
 
