@@ -2,15 +2,14 @@
 
 ## Table of Contents
 
-* [3\. File System: Specification](#3-file-system-specification)
-  * [1\. Overview](#1-overview)
-    * [1\-1\. File System](#1-1-file-system)
-    * [1\-2\. File](#1-2-file)
-    * [1\-3\. Inode](#1-3-inode)
-  * [2\. Implementation Specification](#2-implementation-specification)
-    * [2\-1\. Expand the maximum size of a file](#2-1-expand-the-maximum-size-of-a-file)
-    * [2\-2\. Test Program](#2-2-test-program)
-    * [2\-3\. Tips](#2-3-tips)
+* [1\. Overview](#1-overview)
+  * [1\-1\. File System](#1-1-file-system)
+  * [1\-2\. File](#1-2-file)
+  * [1\-3\. Inode](#1-3-inode)
+* [2\. Implementation Specification](#2-implementation-specification)
+  * [2\-1\. Expand the maximum size of a file](#2-1-expand-the-maximum-size-of-a-file)
+  * [2\-2\. Test Program](#2-2-test-program)
+  * [2\-3\. Tips](#2-3-tips)
 
 ## [1. Overview](#table-of-contents)
 
