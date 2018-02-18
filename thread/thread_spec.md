@@ -11,7 +11,7 @@ Below specification is from [this](https://github.com/hrzon/Class_OperatingSyste
    1. [Simplified Pthread](#2-1-simplified-pthread)
    2. [The First Milestone: Basic LWP Operations - Create, Join and Exit](#2-2-the-first-milestone-basic-lwp-operations---create-join-and-exit)
    3. [The Second Milestone: Interaction with other services in xv6](#2-3-the-second-milestone-interaction-with-other-services-in-xv6)
-3. [Test Cases](#3-test-cases)
+3. [Test Cases]()
 
 ## [1. Overview](#table-of-contents)
 
