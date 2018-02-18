@@ -4,18 +4,18 @@ Below specification is from [this](https://github.com/hrzon/Class_OperatingSyste
 
 ## Table of Contents
 
-1. [Process Scheduler](#1-process-scheduler)
-   1. [Multilevel Feedback Queue Scheduling](#1-1-multilevel-feedback-queue-scheduling)
-   2. [Stride Scheduling](#1-2-stride-scheduling)
-2. [Project Milestones](#2-project-milestones)
-   1. [The First Milestone](#2-1-the-first-milestone)
-   2. [The Second Milestone](#2-2-the-second-milestone)
-3. [Implementation Specification](#3-implementation-specification)
-   1. [Original xv6 scheduler(default scheduler in xv6)](#3-1-original-xv6-schedulerdefault-scheduler-in-xv6)
-   2. [MLFQ(Multi-level feedback queue) scheduling](#3-2-mlfqmulti-level-feedback-queue-scheduling)
-   3. [Stride scheduling](#3-3-stride-scheduling)
-   4. [Required system calls](#3-4-required-system-calls)
-   5. [Scheduling Scenario](#3-5-scheduling-scenario)
+- [1. Process Scheduler](#1-process-scheduler)
+   - [1-1. Multilevel Feedback Queue Scheduling](#1-1-multilevel-feedback-queue-scheduling)
+   - [1-2. Stride Scheduling](#1-2-stride-scheduling)
+- [2. Project Milestones](#2-project-milestones)
+   - [2-1. The First Milestone](#2-1-the-first-milestone)
+   - [2-2. The Second Milestone](#2-2-the-second-milestone)
+- [3. Implementation Specification](#3-implementation-specification)
+   - [3-1. Original xv6 scheduler(default scheduler in xv6)](#3-1-original-xv6-schedulerdefault-scheduler-in-xv6)
+   - [3-2. MLFQ(Multi-level feedback queue) scheduling](#3-2-mlfqmulti-level-feedback-queue-scheduling)
+   - [3-3. Stride scheduling](#3-3-stride-scheduling)
+   - [3-4. Required system calls](#3-4-required-system-calls)
+   - [3-5. Scheduling Scenario](#3-5-scheduling-scenario)
 
 ## [1. Process Scheduler](#table-of-contents)
 
