@@ -27,7 +27,7 @@ The test program calls write(), read(), unlink(). I have followed function calls
 
   <img src="https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/img/fs_read_write.png" alt = "read_write" width="700">
 
-```c
+```
 bmap(){
   /* 'bn' means 'block number' */
   if(bn < NDIRECT) { 
@@ -49,7 +49,7 @@ bmap(){
 
 <img src="https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/img/fs_unlink.png" alt = "unlink" width="700">
 
-```c
+```
 itrunc(){
   /* it calls bfree() about all pointers to delete data */
   for(every direct pointer) {
