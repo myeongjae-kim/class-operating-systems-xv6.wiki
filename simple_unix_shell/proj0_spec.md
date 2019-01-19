@@ -1,6 +1,6 @@
 # 0. Simple Unix Shell: Specification
 
-Below specification is from <a href="https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/reqs/project01_simple_unix_shell.pdf">this</a> document.
+Below specification is from <a href="https://github.com/myeongjae-kim/class-operating-systems-xv6/blob/master/reqs/project01_simple_unix_shell.pdf">this</a> document.
 
 - This project is for the Linux, not xv6.
 - In this programming assignment, you will implement a simple user-level command line interpreter. (also called shell)

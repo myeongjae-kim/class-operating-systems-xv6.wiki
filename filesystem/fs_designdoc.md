@@ -25,7 +25,7 @@ The test program calls write(), read(), unlink(). I have followed function calls
 
 - **write(), read()**
 
-  <img src="https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/img/fs_read_write.png" alt = "read_write" width="700">
+  <img src="https://github.com/myeongjae-kim/class-operating-systems-xv6/blob/master/img/fs_read_write.png" alt = "read_write" width="700">
 
 ```
 bmap(){
@@ -47,7 +47,7 @@ bmap(){
 - **unlink()**
 
 
-<img src="https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/img/fs_unlink.png" alt = "unlink" width="700">
+<img src="https://github.com/myeongjae-kim/class-operating-systems-xv6/blob/master/img/fs_unlink.png" alt = "unlink" width="700">
 
 ```
 itrunc(){

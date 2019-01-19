@@ -35,7 +35,7 @@ The inode number indexes a table of inodes in a known location on the device. Fr
 
 The goal of this project is to expand the maximum size a file can have. As you go through the project, you will learn more about how xv6 is building the its file system. The structure of the inode that xv6 currently has is shown below. Refer the figure and Implement a double indirect block to increase the capacity of the file.
 
-<img src="https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/img/fs_spec.png" alt="diagram" width="549">
+<img src="https://github.com/myeongjae-kim/class-operating-systems-xv6/blob/master/img/fs_spec.png" alt="diagram" width="549">
 
 ### [2-2. Test Program](#table-of-contents)
 

@@ -1,3 +1,3 @@
 Only fork() with threads is not implemented.
 
-<img src="https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/img/hw3_result.gif" alt="thread result">
+<img src="https://github.com/myeongjae-kim/class-operating-systems-xv6/blob/master/img/hw3_result.gif" alt="thread result">

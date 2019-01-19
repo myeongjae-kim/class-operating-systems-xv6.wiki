@@ -1,6 +1,6 @@
 # 2. Light-weight Process: Specification
 
-Below specification is from [this](https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/reqs/Operating_Systems_Project3.pdf) document.
+Below specification is from [this](https://github.com/myeongjae-kim/class-operating-systems-xv6/blob/master/reqs/Operating_Systems_Project3.pdf) document.
 
 ## Table of Contents
 

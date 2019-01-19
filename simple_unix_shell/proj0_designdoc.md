@@ -20,7 +20,7 @@ When the shell meets "quit", it terminates.
 
 ## Flow Chart
 
-<img src="https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/img/shell_flow.png" width="454" alt="shell flow chart">
+<img src="https://github.com/myeongjae-kim/class-operating-systems-xv6/blob/master/img/shell_flow.png" width="454" alt="shell flow chart">
 
 ## Functions
 

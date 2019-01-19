@@ -1,6 +1,6 @@
 # 1. MLFQ and Stride Scheduling: Specification
 
-Below specification is from [this](https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/reqs/Project2_CPU_scheduling.pdf) and [this](https://github.com/hrzon/Class_OperatingSystems_xv6/blob/master/reqs/Project2_Milestone2_Specifications_Supplement.pdf) document.
+Below specification is from [this](https://github.com/myeongjae-kim/class-operating-systems-xv6/blob/master/reqs/Project2_CPU_scheduling.pdf) and [this](https://github.com/myeongjae-kim/class-operating-systems-xv6/blob/master/reqs/Project2_Milestone2_Specifications_Supplement.pdf) document.
 
 ## Table of Contents
 
